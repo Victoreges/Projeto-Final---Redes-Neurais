@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+smart_measurement/
+resultados*/
+inferencia/
+*.joblib

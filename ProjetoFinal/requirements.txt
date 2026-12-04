@@ -1,0 +1,8 @@
+# Instale o PyTorch adequado à CPU/GPU conforme https://pytorch.org/get-started/locally/
+torch
+numpy
+pandas
+scipy
+scikit-learn==1.7.2
+joblib
+psutil
