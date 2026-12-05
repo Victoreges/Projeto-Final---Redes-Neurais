@@ -2,7 +2,7 @@
 
 Detecção de ataques de injeção de dados falsos (FDIA) e identificação das grandezas adulteradas em infraestruturas de medição inteligente (AMI). Implementação final V6.8X, com Transformer de regularização *low-rank*, previsão de cinco quantis e classificadores MLP (perceptrons multicamadas).
 
-**Repositório:** [GitHub — ProjetoFinal](https://github.com/Victoreges/Projeto-Final---Redes-Neurais/tree/main/ProjetoFinal).
+**Repositório:** [GitHub — ProjetoFinal](https://github.com/Victoreges/ProjetoFinalRNAP_UnB2026_VictorReges).
 
 ## 1. Instalação
 
