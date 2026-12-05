@@ -2,6 +2,8 @@
 
 Detecção de ataques de injeção de dados falsos (FDIA) e identificação das grandezas adulteradas em infraestruturas de medição inteligente (AMI). Implementação final V6.8X, com Transformer de regularização *low-rank*, previsão de cinco quantis e classificadores MLP (perceptrons multicamadas).
 
+**Repositório:** [GitHub — ProjetoFinal](https://github.com/Victoreges/Projeto-Final---Redes-Neurais/tree/main/ProjetoFinal).
+
 ## 1. Instalação
 
 Use Python 3.10 ou 3.11. Abra um terminal na pasta do projeto e execute:
@@ -20,12 +22,12 @@ O experimento original utilizou Python 3.10.6, PyTorch 2.13.0+cu130, scikit-lear
 
 ## 2. Dataset
 
-Baixe a versão 1 do [Dataset on residential electricity load profiles in Switzerland (Kaiser et al., 2026)](https://zenodo.org/records/21398769). Extraia os CSVs individuais do dataset na pasta `smart_measurement/`, no mesmo nível do script principal. Não renomeie os arquivos: cada um deve ter o ID do medidor como nome (ex.: `167256.csv`). O código usa `timestamp_utc`, `kWh_to_installation`, `kvarh_to_installation` e `kvarh_to_grid`.
+**A pasta `smart_measurement/` é indispensável para treinar e avaliar os modelos.** Baixe a pasta completa pelo [Google Drive — smart_measurement](https://drive.google.com/drive/folders/13bs0sD2-AMuX0SYHQhpZVZEvth5t9RNp?usp=drive_link). Se o Drive gerar um ZIP, extraia-o e coloque a pasta `smart_measurement/` no diretório `ProjetoFinal`, no mesmo nível do script principal `main_alora_fdi_v68x.py`. Evite criar uma pasta duplicada `smart_measurement/smart_measurement/`. A fonte original é a versão 1 do [Dataset on residential electricity load profiles in Switzerland (Kaiser et al., 2026)](https://zenodo.org/records/21398769). Não renomeie os arquivos: cada um deve ter o ID do medidor como nome (ex.: `167256.csv`). O código usa `timestamp_utc`, `kWh_to_installation`, `kvarh_to_installation` e `kvarh_to_grid`.
 
-A lista `smart_meters_aprovados.txt` contém os **2.439 IDs únicos** resultantes da triagem prévia dos smart meters (SMs) quanto às medições nulas. Não é necessário repetir essa triagem. A presença na lista não significa que todas as medições individuais sejam não nulas. Para manter a separação em relação ao desenvolvimento, o código exclui os 11 IDs da lista que pertencem ao conjunto de exclusões históricas (12 IDs conhecidos, um ausente na lista), restando **2.428 medidores elegíveis**. A seleção determinística por SHA-256 com semente 20261202 preserva os 20 medidores originais das versões S–X como prefixo; quantidades maiores acrescentam medidores nessa mesma ordem. Os dados brutos não acompanham o pacote. A cópia integral será disponibilizada pelo autor no Google Drive; enquanto o endereço de compartilhamento não for divulgado, utilize a fonte original acima. O programa considera somente os IDs elegíveis com CSV presente na pasta local, antes da seleção determinística. Com a pasta completa, o limite é 2.428; com uma pasta parcial, o limite é o número de elegíveis disponíveis. Se faltarem medidores da coorte original, a execução com outros IDs será identificada como personalizada. Os CSVs selecionados são verificados quanto às colunas exigidas; arquivos inválidos não são substituídos automaticamente.
+A lista `smart_meters_aprovados.txt` contém os **2.439 IDs únicos** resultantes da triagem prévia dos smart meters (SMs) quanto às medições nulas. Não é necessário repetir essa triagem. A presença na lista não significa que todas as medições individuais sejam não nulas. Para manter a separação em relação ao desenvolvimento, o código exclui os 11 IDs da lista que pertencem ao conjunto de exclusões históricas (12 IDs conhecidos, um ausente na lista), restando **2.428 medidores elegíveis**. A seleção determinística por SHA-256 com semente 20261202 preserva os 20 medidores originais das versões S–X como prefixo; quantidades maiores acrescentam medidores nessa mesma ordem. Os dados brutos não acompanham o pacote. A cópia integral está indicada no link do Google Drive acima. O programa considera somente os IDs elegíveis com CSV presente na pasta local, antes da seleção determinística. Com a pasta completa, o limite é 2.428; com uma pasta parcial, o limite é o número de elegíveis disponíveis. Se faltarem medidores da coorte original, a execução com outros IDs será identificada como personalizada. Os CSVs selecionados são verificados quanto às colunas exigidas; arquivos inválidos não são substituídos automaticamente.
 
 ```text
-ProjetoFinalRNAP_UnB2026/
+ProjetoFinal/
 ├── README.md
 ├── requirements.txt
 ├── main_alora_fdi_v68x.py     # entrada principal
